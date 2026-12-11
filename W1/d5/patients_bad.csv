@@ -1,0 +1,6 @@
+id,age,modality,slices,thickness
+P001,54,CT,120,2.5
+P002,unknown,MRI,176,1.0
+P003,68,CT,240,1.25
+P004,45,MRI,,1.2
+P005,71,CT,98,3.0
