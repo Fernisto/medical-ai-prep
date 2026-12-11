@@ -6,6 +6,7 @@ BASE = Path(__file__).parent
 
 
 def load_patients(path: Path) -> list[dict]:
+    """Load patients from a CSV file and convert age and slices to int, thickness to float."""
     patients = []
     with open(path, "r", encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
@@ -23,6 +24,7 @@ def patient_older_fifty(records: list[dict]) -> dict[str, int]:
 
 
 def count_by_modality(records: list[dict]) -> dict[str, int]:
+    """Return the number of patients for each modality."""
     count = {}
     for r in records:
         count[r["modality"]] = count.get(r["modality"], 0) + 1
@@ -30,6 +32,7 @@ def count_by_modality(records: list[dict]) -> dict[str, int]:
 
 
 def build_summary(records: list[dict]) -> dict:
+    """Build a summary of patients."""
     total_patients = len(records)
     by_modality = count_by_modality(records)
     average_age = sum(record["age"] for record in records) / total_patients
@@ -44,22 +47,26 @@ def build_summary(records: list[dict]) -> dict:
 
 
 def save_summary(summary: dict, path: Path) -> None:
+    """Save built summary in a json file."""
     with open(path, "w", encoding="utf-8") as f:
         json.dump(summary, f, indent=2)
 
 
 def open_summary(path: Path) -> dict:
+    """Read a json file and return patient summary."""
     with open(path, "r", encoding="utf-8") as f:
         loaded = json.load(f)
     return loaded
 
 
 def make_folder(path: Path) -> None:
+    """Make a new folder on set path."""
     folder = Path(path)
     folder.mkdir(exist_ok=True)
 
 
 def make_slice_files(folder: Path) -> None:
+    """Create 12 empty placeholder files slice_1.dcm … slice_12.dcm."""
     for i in range(1, 13):
         name = f"slice_{i}.dcm"
         file = folder / name
@@ -67,10 +74,12 @@ def make_slice_files(folder: Path) -> None:
 
 
 def slice_number(path: Path) -> int:
+    """Return a number of a slice."""
     return int(path.stem.split("_")[1])
 
 
 def sort_slices_by_number(path: Path) -> list[Path]:
+    """Sort slices by its number."""
     return sorted(path.glob("*.dcm"), key=slice_number)
 
 
