@@ -6,3 +6,4 @@ __pycache__/
 # Згенеровані файли — їх створює код
 summary.json
 scans/
+report.json

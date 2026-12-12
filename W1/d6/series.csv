@@ -1,0 +1,7 @@
+series_id,patient_id,modality,positions
+S01,P001,CT,0.0;2.5;5.0;7.5
+S02,P002,MRI,0;1;2;4
+S03,P003,CT,
+S04,P001,CT,10;12.5;15;abc
+S05,P004,MRI,0;1.5;3;4.5;6
+S06,P002,CT,5.0
