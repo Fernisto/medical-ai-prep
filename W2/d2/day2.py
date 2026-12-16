@@ -100,6 +100,69 @@ def make_patient() -> Patient:
     return p
 
 
-patient = make_patient()
+def test_class_series():
+    raised = False
+    try:
+        Series("S01", "P01", [1, 2, 3, 4])
+    except TypeError:
+        raised = True
+    assert raised, "Abstract classes cannot be made"
 
-print(patient.non_uniform())
+
+def test_base_methods():
+    patient = make_patient()
+    assert (patient.series[0].spacing()) == 2.5
+    assert (patient.series[1].spacing()) is None
+    assert (patient.series[2].depth()) == 6.0
+
+
+def test_isinstance():
+    patient = make_patient()
+    assert isinstance(patient.series[0], Series)
+    assert isinstance(patient.series[2], Series)
+    assert not isinstance(patient.series[0], MRISeries)
+
+
+def test_add_series():
+    patient = make_patient()
+    raised = False
+    try:
+        patient.add_series(CTSeries("S01", "P002", [0.0, 2.5, 5.0, 7.5], "soft"))
+    except ValueError:
+        raised = True
+    assert patient.n_series() == 3
+    assert raised, "Adding series with wrong patient id is not possible"
+
+
+def test_patient_nonuniform():
+    patient = make_patient()
+    assert patient.non_uniform() == ["S02"]
+
+
+def test_patient_describe():
+    patient = make_patient()
+    assert patient.describe_all() == [
+        "CT Series id: S01, has 4 slices, soft kernel",
+        "CT Series id: S02, has 4 slices, bone kernel",
+        "MRI Series id: S03, has 5 slices, T2 sequence",
+    ]
+
+
+def run_tests():
+    test_class_series()
+    test_base_methods()
+    test_isinstance()
+    test_add_series()
+    test_patient_nonuniform()
+    test_patient_describe()
+    print("All test are passed")
+
+
+def main():
+    patient = make_patient()
+    print(patient.describe_all())
+
+
+if __name__ == "__main__":
+    # main()
+    run_tests()
