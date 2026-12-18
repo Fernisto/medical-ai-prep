@@ -13,7 +13,7 @@ def make_patient() -> Patient:
 def main():
     patient1 = make_patient()
     print(patient1.describe_all())
-    print(count_by(patient1.series, "CT"))
+    print(patient1.count_by())
 
 
 if __name__ == "__main__":

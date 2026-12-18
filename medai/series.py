@@ -90,3 +90,10 @@ class Patient:
     def describe_all(self) -> list[str]:
         """Shortly describe all series of a patient."""
         return [s.describe() for s in self.series]
+
+    def count_by(self) -> dict[str, int]:
+        """Return the number of records for each value of the given key"""
+        count = {}
+        for r in self.series:
+            count[r.modality] = count.get(r.modality, 0) + 1
+        return count
